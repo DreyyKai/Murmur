@@ -1,0 +1,154 @@
+/* Reusable UI components — the shared component library for Murmur's webviews.
+   Built entirely on the tokens in tokens.css (linked before this sheet); no raw
+   colors or font sizes here. Page/feature layout lives in the per-window sheet
+   (e.g. settings.css). Class names are kept stable so markup/JS need not change.
+
+   Load order: tokens.css → components.css → <page>.css. */
+
+/* The `hidden` attribute must always win, even over a component that sets its
+   own `display`. */
+[hidden] {
+  display: none !important;
+}
+
+/* Text ------------------------------------------------------------------- */
+.hint {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  margin: var(--space-2xs) 0 0;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+.primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-control);
+  padding: var(--space-sm) 18px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast), opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-press);
+}
+.primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.primary.small {
+  padding: var(--control-pad-y) var(--space-xl);
+  font-size: var(--fs-sm);
+}
+/* Full-width call-to-action (onboarding footer, modal actions). */
+.primary.block {
+  width: 100%;
+  padding: 13px;
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+
+.small-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  padding: var(--control-pad-y) var(--control-pad-x);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+.small-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.small-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.small-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Keyboard focus — scoped to :focus-visible so a mouse click doesn't leave a
+   lingering ring. Inputs/selects get their ring via :focus below. */
+.primary:focus-visible,
+.small-btn:focus-visible,
+.recorder:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Form controls ---------------------------------------------------------- */
+select {
+  min-width: 200px;
+  /* The native macOS popup button has a fixed ~21px height and ignores our
+     vertical padding, so it renders thinner than the text inputs / recorders.
+     Strip the native chrome and draw our own chevron so --input-pad-y applies
+     and every field in a row lines up at the same height. */
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg-input);
+  /* Chevron stroke is --text-dim (#978d83); data-URI SVGs can't read CSS vars. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23978d83' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--input-pad-x) center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  /* Match the height of text inputs (--input-pad-y) so fields in a row line up;
+     extra right padding leaves room for the chevron. */
+  padding: var(--input-pad-y) calc(var(--input-pad-x) + 20px) var(--input-pad-y) var(--input-pad-x);
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  cursor: pointer;
+}
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Shortcut recorder ------------------------------------------------------ */
+.recorder {
+  min-width: 140px;
+  text-align: center;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  padding: var(--input-pad-y) var(--space-xl);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.recorder:hover {
+  border-color: var(--accent);
+}
+.recorder.recording {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
+  letter-spacing: normal;
+  font-weight: var(--fw-medium);
+}
+/* Inline validation/error state on a recorder or select (overrides .recording,
+   which precedes it here). */
+.recorder.invalid,
+select.invalid {
+  border-color: var(--error);
+  color: var(--error);
+  background: var(--bg-input);
+  letter-spacing: normal;
+  font-weight: var(--fw-medium);
+}

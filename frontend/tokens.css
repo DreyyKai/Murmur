@@ -1,0 +1,122 @@
+/* Design tokens — the single source of truth shared by the settings window
+   (settings.css) and the recording overlay (styles.css). Both stylesheets
+   @import this file, so the palette, radii, and motion live in exactly one
+   place instead of being copy-pasted across the two webviews.
+
+   macOS-only, dark by design. "Let's Get Rusty" brand palette: warm near-black
+   surfaces + rust-orange accent, with red reserved strictly for errors (see
+   CLAUDE.md scope). */
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+
+  /* Typeface -------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces & text — warm-biased near-black + gray (nudged toward the rust
+     accent so the neutrals read as chosen, not default gray). ------------- */
+  --bg: #141210;
+  --bg-elev: #1c1815;
+  --bg-input: #181410;
+  --bg-sidebar: #0e0c0a;
+  --border: #2d2721;
+  --text: #f2eee7;
+  --text-dim: #978d83;
+  --text-on-accent: #ffffff;
+  --overlay-hover: rgba(255, 255, 255, 0.05);
+
+  /* Accent — Let's Get Rusty rust orange (#D9531F). Exposed as RGB so every
+     tint derives from it; change it here to retint the whole app. Primary
+     buttons are rust with white text; press darkens to the classic rust. */
+  --accent-rgb: 217, 83, 31;
+  --accent: rgb(var(--accent-rgb));
+  --accent-press: #b7410e;
+  --accent-soft-bg: rgba(var(--accent-rgb), 0.14);
+  --accent-soft-border: rgba(var(--accent-rgb), 0.32);
+  --focus-ring: rgba(var(--accent-rgb), 0.28);
+
+  /* Status / feedback — neutral success, red only for errors. ------------- */
+  --ok: #f2eee7;
+  --error: #f0564b;
+
+  /* Overlay pill state colors. States are also labeled in text; error is red. */
+  --state-idle: #6e6862;
+  --state-done: #f2eee7;
+  --state-error: var(--error);
+  --overlay-bg: rgba(15, 13, 11, 0.82);
+  --overlay-error-bg: rgba(46, 22, 20, 0.9);
+  --overlay-error-text: #ffc0b8;
+
+  /* Radius ---------------------------------------------------------------- */
+  --radius: 10px; /* containers: cards, stats, history/command rows */
+  --radius-control: 8px; /* inputs, buttons, selects */
+  --radius-nav: 7px;
+  --radius-pill: 999px;
+
+  /* Motion ---------------------------------------------------------------- */
+  --transition-fast: 0.12s;
+
+  /* Elevation — dark UIs read as premium via layered shadow + a 1px top
+     inner-highlight (light catching the edge) more than via borders. --hairline
+     is that highlight; --shadow-card lifts panels; the pill floats higher. */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px -14px rgba(0, 0, 0, 0.5);
+  --shadow-pill: 0 16px 44px -12px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --hairline: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --rim-light: rgba(255, 255, 255, 0.08);
+
+  /* Typography scale ------------------------------------------------------ */
+  /* One whole-px scale consolidating the sizes previously scattered (incl.
+     half-pixel values) across both webviews. Body defaults to --fs-base. */
+  --fs-2xs: 11px; /* uppercase micro-labels, badges */
+  --fs-xs: 12px; /* hints, field labels, captions, sub-text */
+  --fs-sm: 13px; /* body copy, inputs, list/row text */
+  --fs-base: 14px; /* default body size, controls */
+  --fs-lg: 15px; /* card titles, brand */
+  --fs-xl: 17px; /* emphasized figures (cost) */
+  --fs-2xl: 22px; /* page titles (h1) */
+  --fs-3xl: 26px; /* hero stat values */
+
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.1; /* large numerals */
+  --lh-snug: 1.45; /* hints */
+  --lh-normal: 1.5; /* body copy */
+
+  /* Spacing scale --------------------------------------------------------- */
+  /* Used for layout rhythm (gaps, margins, padding). Component-internal
+     control padding uses the --control- and --input- tokens below. */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 6px;
+  --space-sm: 8px;
+  --space-md: 10px;
+  --space-lg: 12px;
+  --space-xl: 14px;
+  --space-2xl: 16px;
+  --space-3xl: 20px;
+  --space-4xl: 24px;
+  --space-5xl: 32px;
+  --space-6xl: 48px;
+
+  /* Control padding ------------------------------------------------------- */
+  --control-pad-y: 7px; /* compact controls: buttons, selects, recorder */
+  --control-pad-x: 12px;
+  --input-pad-y: 10px; /* text inputs / textareas */
+  --input-pad-x: 12px;
+}
+
+/* Respect the OS "reduce motion" setting in both windows — kills the overlay's
+   infinite pulse and all transitions for users who opt out. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

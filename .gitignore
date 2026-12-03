@@ -1,0 +1,28 @@
+# Node
+node_modules/
+dist/
+.DS_Store
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/WixTools/
+
+# Editor
+.vscode/
+.idea/
+.claude/
+
+# Logs
+*.log
+
+# Release signing / notarization secrets — never commit these
+.env
+*.p8
+*.p12
+# Updater signing private key (public key is safe + lives in tauri.conf.json)
+*.key
+!*.key.pub
+
+# Live UI screenshots from scripts/ui-shot.mjs (generated, not tracked)
+docs/design/shots/

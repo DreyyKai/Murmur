@@ -1,0 +1,27 @@
+{
+  "name": "murmur",
+  "private": true,
+  "version": "0.3.4",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ui-diff": "node scripts/ui-diff.mjs",
+    "ui-shot": "node scripts/ui-shot.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "vite": "^5.4.10",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  }
+}

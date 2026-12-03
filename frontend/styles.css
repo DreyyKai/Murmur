@@ -1,0 +1,149 @@
+/* Design tokens live in tokens.css, linked before this sheet in index.html. */
+:root {
+  font-family: var(--font-sans);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+#overlay {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 18px;
+  border-radius: var(--radius-pill);
+  background: var(--overlay-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  color: var(--text);
+  /* Floating glass: a hairline rim-light + top inner-highlight over the deep
+     ambient shadow makes the pill read as a lit object, not a flat chip. */
+  border: 1px solid var(--rim-light);
+  box-shadow: var(--shadow-pill), var(--hairline);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.2px;
+  max-width: 280px;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+/* Read-aloud progress fill — scaled left→right by main.js from the "reading"
+   state's progress. Sits behind the dot + label (lifted above it) and is
+   clipped to the pill's rounded shape by overflow:hidden. */
+.pill-fill {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--accent-rgb), 0.4);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.18s linear;
+  pointer-events: none;
+  z-index: 0;
+}
+.pill-ind,
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+/* The native window stays "visible" to NSApp so the process doesn't get
+   terminated when there's nothing on screen; we just hide the pill. */
+.pill[data-state="idle"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Leading indicator: a per-state glyph (design "1A"). main.js swaps its
+   contents on each state change — a waveform, a spinner, or an SVG icon. Accent
+   by default; neutral for "done", red for "error" (set per-state below). */
+.pill-ind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.pill-ind svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.label {
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Recording — a live waveform in accent. Each bar's height is set directly by
+   main.js from the mic level (a scrolling history of the "audio:level" event,
+   ~15 Hz), so it tracks your actual voice rather than playing a canned loop.
+   The transition smooths between samples; the 12% baseline keeps a faint
+   "listening" wave during silence. */
+.wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 15px;
+}
+.wave i {
+  width: 2.5px;
+  height: 12%;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 80ms ease-out;
+}
+
+/* Transcribing + refining — an accent spinner ring (the label distinguishes
+   them). */
+.spin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-top-color: currentColor;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Preparing — a required model is still downloading. The .pill-fill bar shows
+   download progress; roomier so the label isn't clipped. */
+.pill[data-state="preparing"] {
+  max-width: 340px;
+}
+
+/* Done — neutral check (Murmur never signals success with green). */
+.pill[data-state="done"] .pill-ind {
+  color: var(--state-done);
+}
+
+/* Error — red-tinted capsule + red glyph. Roomier so longer messages
+   (e.g. "model still downloading (45%)…") aren't clipped. */
+.pill[data-state="error"] {
+  background: var(--overlay-error-bg);
+  color: var(--overlay-error-text);
+  max-width: 380px;
+}
+.pill[data-state="error"] .pill-ind {
+  color: var(--state-error);
+}
